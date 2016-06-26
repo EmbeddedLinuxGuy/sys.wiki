@@ -1,0 +1,50 @@
+# Naming USB devices
+
+Create e.g. /etc/udev/rules.d/8-usbstick.rules
+```
+KERNEL=="sd*", ATTRS{serial}=="$SERIAL", ATTRS{idVendor}=="$VENDOR", ATTRS{idProduct}=="$PRODUCT" SYMLINK+="$SYMLINK%n"
+```
+```
+$ lsusb -vv | grep -A 5 Vendor
+--
+  idVendor           0x0bc2 Seagate RSS LLC
+  idProduct          0x2322 
+  bcdDevice            0.00
+  iManufacturer           2 
+  iProduct                3 
+  iSerial                 1 
+--
+VENDOR=0bc2
+PRODUCT=2322
+SYMLINK=seagate
+
+# cat /sys/kernel/debug/usb/devices | grep -E "^([TSPD]:.*|)$" | grep -A 3 Seagate
+S:  Manufacturer=Seagate
+S:  Product=Expansion
+S:  SerialNumber=NA83HA1J
+--
+SERIAL=NA83HA1J
+
+$ udevadm trigger
+```
+Source: https://wiki.archlinux.org/index.php/Udev
+```
+# mkdir /mnt/v
+# cat >> /etc/fstab
+/dev/my_cool_drive0    /mnt/v  auto   user,rw,umask=000              0  0
+
+# Naming SD card reader
+
+lsblk
+
+# Sharing files over S3
+https://aur.archlinux.org/packages/rclone-bin/
+
+# Xterm titles
+
+VT100 Escape
+
+function title () {}
+
+# Making an xterm icon light up
+Send Notification
