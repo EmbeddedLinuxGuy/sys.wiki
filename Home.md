@@ -32,7 +32,7 @@ Source: https://wiki.archlinux.org/index.php/Udev
 # mkdir /mnt/v
 # cat >> /etc/fstab
 /dev/my_cool_drive0    /mnt/v  auto   user,rw,umask=000              0  0
-
+```
 # Naming SD card reader
 
 lsblk
@@ -48,3 +48,14 @@ function title () {}
 
 # Making an xterm icon light up
 Send Notification
+
+# Managing Java Versions
+
+```
+archlinux-java status
+# Available Java environments:
+#  java-7-openjdk (default)
+#  java-8-openjdk/jre
+java_env_name=java-8-openjdk
+archlinux-java set $java_env_name
+```
