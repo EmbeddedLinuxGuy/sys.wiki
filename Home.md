@@ -61,8 +61,14 @@ archlinux-java set $java_env_name
 ```
 
 # Emacs key bindings
-The Meta key is bound to Alt (either left or right alt). Therefore M-right is Alt-right, not ESC (right arrow).
+The Meta key is bound to Alt (either left or right alt). Therefore M-right is Alt-right, not ESC (right arrow). This was experimentally determined.
 
+As per this link, M- can always be accessed by C-x @ m     
+which is bound to event-apply-meta-modifier.
+
+http://emacs.stackexchange.com/a/3991
+
+## Ergonomics
 Avoid using the left pinky finger at all. This means eliminating
 * TAB
 * left Control
