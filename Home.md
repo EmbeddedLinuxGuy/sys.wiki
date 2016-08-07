@@ -59,3 +59,26 @@ archlinux-java status
 java_env_name=java-8-openjdk
 archlinux-java set $java_env_name
 ```
+
+# Emacs key bindings
+The Meta key is bound to Alt (either left or right alt). Therefore M-right is Alt-right, not ESC (right arrow).
+
+Avoid using the left pinky finger at all. This means eliminating
+* TAB
+* left Control
+
+We should eliminate left shift as well, but this is not as bad, and too ingrained.
+
+By contradistinction, on the left:
+* left Fn -> ring finger
+* flag -> middle finger
+* left Alt -> index finger
+
+On the right:
+* right shift -> right pinky
+* right Alt -> right index
+* context menu -> right middle
+* right Ctrl -> right ring
+
+
+ 
