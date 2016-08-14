@@ -86,5 +86,17 @@ On the right:
 * context menu -> right middle
 * right Ctrl -> right ring
 
+# Pacman
 
- 
+check if PKG is installed: pacman -Q pkg
+
+# Table of Contents
+
+Seems like this is not possible in Github Wiki? https://github.com/isaacs/github/issues/215
+* Might be possible to use ASCIIdoc: http://asciidoctor.org/news/2014/02/04/github-asciidoctor-0.1.4-upgrade-5-things-to-know/#5-table-of-contents
+```
+ = Document Title
+:toc:
+:toc-placement: preamble
+```
+Same situation with Gitlab?
