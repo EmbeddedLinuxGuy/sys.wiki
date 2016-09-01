@@ -1,10 +1,16 @@
-# Naming USB devices
+= Sys Wiki
+Document of system configuration
 
+:toc:
+
+Naming USB devices
+------------------
 Create e.g. /etc/udev/rules.d/8-usbstick.rules
-```
+----
 KERNEL=="sd*", ATTRS{serial}=="$SERIAL", ATTRS{idVendor}=="$VENDOR", ATTRS{idProduct}=="$PRODUCT" SYMLINK+="$SYMLINK%n"
-```
-```
+----
+Identify the device:
+----
 $ lsusb -vv | grep -A 5 Vendor
 --
   idVendor           0x0bc2 Seagate RSS LLC
@@ -26,41 +32,59 @@ S:  SerialNumber=NA83HA1J
 SERIAL=NA83HA1J
 
 $ udevadm trigger
-```
+----
 Source: https://wiki.archlinux.org/index.php/Udev
-```
-# mkdir /mnt/v
+
+----
+mkdir /mnt/v
 # cat >> /etc/fstab
 /dev/my_cool_drive0    /mnt/v  auto   user,rw,umask=000              0  0
-```
-# Naming SD card reader
+----
 
+Naming SD card reader
+---------------------
+
+----
 lsblk
+----
 
-# Sharing files over S3
+Sharing files over S3
+---------------------
+
 https://aur.archlinux.org/packages/rclone-bin/
 
-# Xterm titles
+Xterm titles
+------------
 
 VT100 Escape
+------------
 
+----
 function title () {}
+----
 
-# Making an xterm icon light up
+Making an xterm icon light up
+-----------------------------
+
 Send Notification
+-----------------
 
-# Managing Java Versions
 
-```
+Managing Java Versions
+----------------------
+
+----
 archlinux-java status
 # Available Java environments:
 #  java-7-openjdk (default)
 #  java-8-openjdk/jre
 java_env_name=java-8-openjdk
 archlinux-java set $java_env_name
-```
+----
 
-# Emacs key bindings
+Emacs key bindings
+------------------
+
 The Meta key is bound to Alt (either left or right alt). Therefore M-right is Alt-right, not ESC (right arrow). This was experimentally determined.
 
 As per this link, M- can always be accessed by C-x @ m     
@@ -68,7 +92,9 @@ which is bound to event-apply-meta-modifier.
 
 http://emacs.stackexchange.com/a/3991
 
-## Ergonomics
+Ergonomics
+----------
+
 Avoid using the left pinky finger at all. This means eliminating
 * TAB
 * left Control
@@ -86,17 +112,23 @@ On the right:
 * context menu -> right middle
 * right Ctrl -> right ring
 
-# Pacman
+
+Pacman
+------
 
 check if PKG is installed: pacman -Q pkg
 
-# Table of Contents
+Table of Contents
+-----------------
 
 Seems like this is not possible in Github Wiki? https://github.com/isaacs/github/issues/215
-* Might be possible to use ASCIIdoc: http://asciidoctor.org/news/2014/02/04/github-asciidoctor-0.1.4-upgrade-5-things-to-know/#5-table-of-contents
-```
+
+* * It's supposed to be possible using ASCIIdoc: http://asciidoctor.org/news/2014/02/04/github-asciidoctor-0.1.4-upgrade-5-things-to-know/#5-table-of-contents
+
  = Document Title
 :toc:
 :toc-placement: preamble
-```
-Same situation with Gitlab?
+
+In practice, toc does not render.
+
+In GitLab, ASCIIdoc appears not to be supported (only Markdown is rendered).
