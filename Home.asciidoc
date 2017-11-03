@@ -1,7 +1,7 @@
+:toc:
+
 = Sys Wiki
 Document of system configuration
-
-:toc:
 
 Naming USB devices
 ------------------
